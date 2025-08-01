@@ -1,0 +1,58 @@
+{% extends 'base.html' %} {% block title %}Seating{% endblock %} {% block body%}
+<div class="container py-5">
+  <h1 class="text-center mb-5 fw-bold text-warning">Generate Seating Plan</h1>
+
+  <form
+    method="get"
+    action="{% url 'generate_pdf' %}"
+    class="bg-light p-4 rounded shadow-sm"
+  >
+    <!-- CLASS Multi-Select -->
+    <div class="mb-3">
+      <label for="classSelect" class="form-label fw-semibold"
+        >Select Class(es)</label
+      >
+      <select
+        id="classSelect"
+        name="class"
+        class="form-select"
+        multiple
+        required
+      >
+        {% for cls in classes %}
+        <option value="{{ cls.name }}">{{ cls.name }}</option>
+        {% endfor %}
+      </select>
+      <small class="text-muted"
+        >Hold Ctrl (Windows) or Command (Mac) to select multiple</small
+      >
+    </div>
+
+    <!-- SECTION Multi-Select -->
+    <div class="mb-3">
+      <label for="sectionSelect" class="form-label fw-semibold"
+        >Select Section(s)</label
+      >
+      <select
+        id="sectionSelect"
+        name="section"
+        class="form-select"
+        multiple
+        required
+      >
+        {% for section in sections %}
+        <option value="{{ section }}">{{ section }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-warning w-100">
+      Generate Seating Plan PDF
+    </button>
+  </form>
+
+  <div class="mt-5 text-center text-muted">
+    <h4>Seating Plan will appear here...</h4>
+  </div>
+</div>
+{% endblock %}

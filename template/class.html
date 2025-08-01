@@ -1,0 +1,25 @@
+<!-- prettier-ignore -->
+{% extends 'base.html' %}
+
+{% block title %} Classes {% endblock title %}
+
+{% block body %}
+<div class="container py-5">
+  <h1 class="text-center mb-4 fw-bold text-success">Available Classes</h1>
+
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <!-- prettier-ignore -->
+    {% for cls in classes %}
+    <div class="col">
+      <div class="card shadow-sm h-100 border-success border-2">
+        <div class="card-body text-center">
+          <h5 class="card-title">{{ cls.name }}</h5>
+          <p class="card-text text-muted">Capacity: {{ cls.capacity }}</p>
+          <span class="badge bg-success">{{ cls.name }}</span>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+<!-- prettier-ignore -->
+{% extends 'base.html' %}
+
+{% block title %} About {% endblock title %}
+
+{% block body %}
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <h1 class="display-5 fw-bold text-primary">About the Seating System</h1>
+    <p class="lead text-muted">
+      Efficient, responsive, and modern seating management for universities.
+    </p>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Purpose</h5>
+          <p class="card-text">
+            The <strong>DSU Seating System</strong> is built to help university
+            staff efficiently manage class allocations, student records, and
+            seating arrangements with minimal effort.
+          </p>
+
+          <h5 class="card-title mt-4">Key Features</h5>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item bg-transparent">
+              ✅ View and manage student data
+            </li>
+            <li class="list-group-item bg-transparent">
+              ✅ Organize classes and their schedules
+            </li>
+            <li class="list-group-item bg-transparent">
+              ✅ Create and visualize seating layouts
+            </li>
+            <li class="list-group-item bg-transparent">
+              ✅ Dark/light mode support for accessibility
+            </li>
+          </ul>
+
+          <h5 class="card-title mt-4">Technology Used</h5>
+          <p class="card-text">
+            This app is developed using
+            <span class="badge bg-primary">Django</span>,
+            <span class="badge bg-success">Bootstrap 5</span>, and
+            <span class="badge bg-dark">HTML/CSS</span>.
+          </p>
+
+          <div class="text-end mt-4">
+            <small class="text-muted"
+              >Version 1.0 • Built by CS students @ DHA Suffa University</small
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

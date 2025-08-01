@@ -1,0 +1,62 @@
+<!-- prettier-ignore -->
+{% extends 'base.html' %}
+
+{% block title %}Home {% endblock title %}
+
+{% block body %}
+<div class="container-fluid py-5">
+  <h1 class="text-center mb-5 display-5 fw-bold text-primary">
+    Welcome to the Seating System
+  </h1>
+
+  <div class="row row-cols-1 row-cols-md-3 g-4 align-items-stretch text-center">
+    <!-- Students Card -->
+    <div class="col">
+      <div
+        class="card bg-primary bg-gradient text-white shadow rounded-4 h-100"
+        style="min-height: 320px"
+      >
+        <div
+          class="card-body d-flex flex-column justify-content-center align-items-center"
+        >
+          <h4 class="card-title">Students</h4>
+          <p class="card-text">Manage student records and details.</p>
+          <a href="/students" class="btn btn-outline-light">View Students</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Classes Card -->
+    <div class="col">
+      <div
+        class="card bg-success bg-gradient text-white shadow rounded-4 h-100"
+        style="min-height: 320px"
+      >
+        <div
+          class="card-body d-flex flex-column justify-content-center align-items-center"
+        >
+          <h4 class="card-title">Classes</h4>
+          <p class="card-text">Create and view class schedules.</p>
+          <a href="/classes" class="btn btn-outline-light">View Classes</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seating Card -->
+    <div class="col">
+      <div
+        class="card bg-warning bg-gradient text-dark shadow rounded-4 h-100"
+        style="min-height: 320px"
+      >
+        <div
+          class="card-body d-flex flex-column justify-content-center align-items-center"
+        >
+          <h4 class="card-title">Seating</h4>
+          <p class="card-text">Arrange and manage classroom seating.</p>
+          <a href="/seating" class="btn btn-outline-dark">View Seating</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

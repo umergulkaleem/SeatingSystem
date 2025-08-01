@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      body {
+        font-family: Helvetica, sans-serif;
+        font-size: 10px;
+      }
+      .room {
+        margin-bottom: 30px;
+      }
+      .room-title {
+        font-size: 14px;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-bottom: 20px;
+      }
+      td {
+        border: 1px solid #000;
+        padding: 5px;
+        text-align: center;
+        vertical-align: top;
+      }
+    </style>
+  </head>
+  <body>
+    {% for class in class_data %}
+    <h2>{{ class.room }}</h2>
+    <table border="1" cellspacing="5" cellpadding="5">
+      {% for row in class.data %}
+      <tr>
+        {% for student in row %}
+        <td>
+          {% if student %} {{ student.rollno }}<br />
+          {{ student.name }}<br />
+          ({{ student.inclass }})<br />
+          Row: {{ student.row }} Col: {{ student.col }} {% else %} Empty
+          {%endif%}
+        </td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </table>
+    <hr />
+    {% endfor %}
+  </body>
+</html>

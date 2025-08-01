@@ -1,0 +1,76 @@
+{% extends 'base.html' %} {% block title %} Students {% endblock title %}
+{%block body %}
+<div class="container py-5">
+  <h1 class="text-center mb-4 fw-bold text-primary">Students by Class</h1>
+
+  {% for section, students in grouped_students.items %}
+  <div class="mb-5 border-bottom pb-4">
+    <h3 class="text-secondary mb-3">Class: {{ section }}</h3>
+
+    {% if students %}
+    <div
+      class="row row-cols-1 row-cols-md-3 g-4"
+      id="grid-{{ forloop.counter }}"
+    >
+      {% for student in students %} {% if forloop.first %}
+      <!-- First Student with Show More -->
+      <div class="col student-card-{{ forloop.parentloop.counter }}">
+        <div class="card shadow-sm h-100">
+          <div class="card-body text-center">
+            <h5 class="card-title">{{ student.name }}</h5>
+            <p class="card-text text-muted">Roll No: {{ student.rollno }}</p>
+            <span class="badge bg-primary">{{ student.inclass }}</span>
+
+            {% if students|length > 1 %}
+            <div class="mt-2">
+              <a
+                class="btn btn-outline-primary btn-sm"
+                data-bs-toggle="collapse"
+                href="#collapse-{{ forloop.parentloop.counter }}"
+                role="button"
+                aria-expanded="false"
+                aria-controls="collapse-{{ forloop.parentloop.counter }}"
+              >
+                Show More
+              </a>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <!-- Hidden Students -->
+      <div
+        class="col collapse student-card-{{ forloop.parentloop.counter }}"
+        id="collapse-{{ forloop.parentloop.counter }}"
+      >
+        <div class="card shadow-sm h-100">
+          <div class="card-body text-center">
+            <h5 class="card-title">{{ student.name }}</h5>
+            <p class="card-text text-muted">Roll No: {{ student.rollno }}</p>
+            <span class="badge bg-primary">{{ student.inclass }}</span>
+          </div>
+        </div>
+      </div>
+      {% endif %} {% endfor %}
+    </div>
+
+    {% if students|length > 1 %}
+    <!-- Show Less Button -->
+    <div class="text-center mt-3 collapse" id="collapse-{{ forloop.counter }}">
+      <a
+        class="btn btn-outline-danger btn-sm"
+        data-bs-toggle="collapse"
+        href="#collapse-{{ forloop.counter }}"
+        role="button"
+        aria-expanded="true"
+        aria-controls="collapse-{{ forloop.counter }}"
+      >
+        Show Less
+      </a>
+    </div>
+    {% endif %} {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
