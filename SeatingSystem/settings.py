@@ -15,6 +15,16 @@ import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+# Static files (CSS, JavaScript, Images)
+STATIC_URL = '/static/'
+
+# ✅ Tells Django where your dev static files are
+STATICFILES_DIRS = [
+    BASE_DIR / 'static',
+]
+
+# ✅ Tells Django where to put all static files when you run collectstatic
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
 # Quick-start development settings - unsuitable for production
@@ -24,9 +34,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-%u^sj70lq()h+nw!21#lmiq@$-ojh*0-@(y5#$z-qnzcry9@*)'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'yourusername.pythonanywhere.com']
+
 
 
 # Application definition
